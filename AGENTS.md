@@ -16,7 +16,7 @@
 | Note Detail | `#/notes/:slug` | 돌아가기 → 제목/날짜/분류 → 본문 |
 | Not found | 잘못된 경로/미등록 slug | 오류 안내 및 Index 이동 |
 
-공통 헤더: 로고, Index, About, Notes. 공통 푸터: 저작권, Instagram. 카테고리는 별도 페이지가 아닌 목록 필터(All, Service Planning, Design, Experiments). Contact 별도 페이지 없음. 이메일/이력서는 자료 확보 후 추가 검토.
+공통 헤더: 로고, Index, About, Notes. 공통 푸터: 저작권, Instagram. 카테고리는 별도 페이지가 아닌 목록 필터(All, Service Planning, Design, AI). Contact 별도 페이지 없음. 이메일/이력서는 자료 확보 후 추가 검토.
 
 ## 디자인
 Editorial Minimalism. 배경 #FAFAF8, 본문 #252525, 보조 #686862, 선 #DCDCD5. Pretendard Variable(jsDelivr CDN, OFL), 실패 시 Arial 및 한글 시스템 폰트로 대체. max-width 1180px, 데스크톱 좌우 64px, 700px 이하 22px. 직각, 여백, 가는 선. 도록 감각은 이미지 캡션/넘버링에만 적용. 도슨트 모드나 장식적 애니메이션은 만들지 않는다. 예외: 메인 비주얼의 Resolution 인터랙션(커서 접근 시 도트 해상도 상승)은 "관찰할수록 형태가 정교해진다"는 의미를 가진 기능이므로 허용한다. 무작위 흩어짐, 그라데이션, 그림자는 쓰지 않는다. 모바일과 prefers-reduced-motion 에서는 정적 이미지.

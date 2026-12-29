@@ -11,7 +11,7 @@ window.RESUME={
   },
   contact:{
     email:'onlehaaru@naver.com',
-    instagram:{url:'https://www.instagram.com/draaw_my_wish/',handle:'@draaw_my_wish'}
+    instagram:{url:'https://www.instagram.com/haaru_hada/',handle:'@haaru_hada'}
   },
   pdf:'',
   experience:[

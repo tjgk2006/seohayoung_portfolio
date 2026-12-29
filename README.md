@@ -85,9 +85,9 @@ content.js 안의 works 및 notes 배열에 항목 추가. 예시 프로젝트�
 - `pretendard.html` = 이전 Pretendard 버전(비교용 보존), `plex.html` = IBM Plex 전체안. `type-compare.html`에서 세 안 비교.
 
 ## Index 카테고리 변경 (2026-12-14)
-- All / Service Planning / Design / Experiments. 기존 Experiences·Stories·Objects·Worlds 제거.
+- All / Service Planning / Design / AI. 기존 Experiences·Stories·Objects·Worlds 제거.
 - 분류 목록은 `content.js`의 `categories` 하나가 기준이며 필터 버튼과 필터링(`w.category===category`)이 이를 그대로 사용. 작품의 `category` 값은 이 중 하나여야 함.
-- Experiments: 개인 아이디어에서 출발한 창작 프로젝트, 인터랙티브 웹사이트, AI 활용 구현·기술적 실험. 그림·도자기는 작업이 쌓이면 추가 예정.
+- AI (구 Experiments): 개인 아이디어에서 출발한 창작 프로젝트, 인터랙티브 웹사이트, AI 활용 구현·기술적 실험. 그림·도자기는 작업이 쌓이면 추가 예정.
 
 ## 서체 통합 (2026-12-21)
 - C안(영문 IBM Plex Sans / 한글 포함 요소 Pretendard / 기록 IBM Plex Mono)을 `index.html` 하나로 통합. 비교용 페이지(plex/mix/pretendard/type-compare)와 `?type=` 토글 제거.
@@ -108,3 +108,4 @@ content.js 안의 works 및 notes 배열에 항목 추가. 예시 프로젝트�
 - PDF: 실제 파일을 `assets/resume/`에 넣고 `pdf` 경로를 채우면 "Download PDF ↗"가 나타난다. 빈 문자열이면 숨김.
 - Footer의 Instagram 링크도 `contact.instagram.url`을 따른다.
 - 코드: `app.js`의 `homeExperience()`, `homeContact()`, `resume()`; 스타일은 `style.css` 하단 "Experience / Contact · Résumé".
+- Notes: 현재 숨김(SHOW_NOTES=false, nav 주석). 글이 생기면 공개.

@@ -1,7 +1,7 @@
 // 새 프로젝트 템플릿 — 복사해서 works/<slug>.js 로 저장하고 index.html 의 works 스크립트 목록에 한 줄을 추가합니다.
 // (이 파일은 로드되지 않습니다.) category 는 content.js 의 categories 중 하나여야 합니다.
 window.PORTFOLIO.works.push({
-  slug:'project-slug', title:'Title', subtitle:'부제', category:'Experiments', format:'Interactive Website', year:'2026',
+  slug:'project-slug', title:'Title', subtitle:'부제', category:'AI', format:'Interactive Website', year:'2026',
   role:'', tools:'', url:'', status:'', draft:true, summary:'', linkLabel:'Visit Website',
   assetBase:'assets/works/project-slug/',
   blocks:[

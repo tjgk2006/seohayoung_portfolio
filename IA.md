@@ -6,7 +6,7 @@ flowchart TD
   S --> N[Notes]
   I --> H[Hero]
   I --> F[Category filter]
-  F --> L[All / Service Planning / Design / Experiments]
+  F --> L[All / Service Planning / Design / AI]
   L --> D[Work Detail]
   A --> P[My Philosophy]
   A --> M[My Process]

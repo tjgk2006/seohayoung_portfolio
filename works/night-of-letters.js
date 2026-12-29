@@ -6,7 +6,7 @@ window.PORTFOLIO.works.push({
   slug:'night-of-letters',
   title:'A Night of Letters',
   subtitle:'편지가 달리는 밤',
-  category:'Experiments',
+  category:'AI',
   format:'Interactive Website',
   year:'2026',
   role:'Concept, Planning, Design, AI-assisted Development',
