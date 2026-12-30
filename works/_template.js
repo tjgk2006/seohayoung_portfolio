@@ -4,6 +4,10 @@ window.PORTFOLIO.works.push({
   slug:'project-slug', title:'Title', subtitle:'부제', category:'AI', format:'Interactive Website', year:'2026',
   role:'', tools:'', url:'', status:'', draft:true, summary:'', linkLabel:'Visit Website',
   assetBase:'assets/works/project-slug/',
+  // Home Hero(점으로 놓이는 대표 작업)에 올리려면 아래 hero 를 추가합니다. 대표 작업만 선택하세요(권장 3~7개).
+  // cover: 썸네일 파일명(assetBase 기준) + coverRatio. 없으면 제목·카테고리·한 줄 설명(heroDesc)의 텍스트형으로 피어납니다.
+  // hero:{}  → 자리는 자동 배정 / hero:{x:17,y:22,mx:27,my:6} → 위치 직접 지정(x,y = 스테이지 대비 %, m* = 모바일) / hero:{show:false} → 숨김
+  // cover:'cover.jpg', coverRatio:'4/3', heroDesc:'한 줄 설명', hero:{},
   blocks:[
     // 와이드 미디어 1개(영상): autoplay:true 이면 음소거 반복 재생, false 이면 컨트롤 제공(자동 재생 없음)
     {type:'media',layout:'full',items:[{kind:'video',file:'a.mp4',poster:'a-poster.jpg',ratio:'16/9',autoplay:true,alt:'',label:'A — 설명'}]},

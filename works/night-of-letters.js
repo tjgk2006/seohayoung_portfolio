@@ -17,6 +17,9 @@ window.PORTFOLIO.works.push({
   summary:'크리스마스를 기다리는 설렘을 함께 나누는 디지털 공간입니다. 사람들이 남긴 편지가 트리에 하나씩 달리며 하나의 풍경을 완성합니다.',
   linkLabel:'Visit Website',
   assetBase:'assets/works/night-of-letters/',
+  cover:'a-final-scene-poster.jpg',   // Home Hero 의 썸네일 (assetBase 기준). 없으면 텍스트형으로 표시
+  coverRatio:'16/9',
+  hero:{x:17,y:22,mx:27,my:6,cmy:12},  // Home Hero 노출·위치. 숨기려면 hero:{show:false} 또는 이 줄 삭제
 
   /* ── layout: 위에서 아래로 렌더링 ──
      text  : {title, paras[] | sections:[{title, paras[]}]}

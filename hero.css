@@ -1,0 +1,74 @@
+/* Home Hero — C안 Bloom. 점 하나로 놓인 대표 작업이 천천히 유영하고, 마우스가 가까워지면 점의 중심에서 이미지가 피어난다.
+ * 데이터: window.PORTFOLIO.works 중 `hero` 설정이 있는 공개 작업. 로직: hero.js */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+.hero-c{container-type:inline-size;position:relative;width:100%;aspect-ratio:73/50;margin-top:6px;overflow:visible}
+.hero-c .hc-copy,.hero-c .hc-hero{position:absolute;inset:0}
+.hero-c .hc-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;pointer-events:none;opacity:0}
+.hero-c .hc-en{font-size:clamp(26px,4.2cqw,46px);line-height:1.15;letter-spacing:-.04em;font-weight:400;margin:0}
+.hero-c .hc-ko{font-size:clamp(13px,1.5cqw,16px);color:var(--muted);margin:0}
+.hero-c .hc-hero{opacity:0}
+.hero-c .hc-sculpt{position:absolute;left:50%;top:50%;width:34cqw;transform:translate(-50%,-50%);z-index:1}
+.hero-c .hc-sculpt .sculpture-link{max-width:none;margin:0;justify-self:auto}
+.hero-c .hc-sculpt .sculpture{max-width:none}
+.hero-c .hc-items{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-c .hc-items>*{pointer-events:auto}
+
+/* 첫 방문 연출: 문구(≈3.0s) → 조각·점 */
+.hero-c[data-phase=copy] .hc-copy{opacity:1;animation:hcfade .4s ease both}
+.hero-c[data-phase=in] .hc-copy{opacity:0;transition:opacity .9s ease}
+.hero-c[data-phase=in] .hc-hero{opacity:1;transition:opacity .9s ease .15s}
+.hero-c[data-phase=in][data-nt] .hc-copy,.hero-c[data-phase=in][data-nt] .hc-hero{transition:none}
+.hero-c[data-phase=reset] .hc-copy,.hero-c[data-phase=reset] .hc-hero{opacity:0;transition:none}
+@keyframes hcfade{from{opacity:0}to{opacity:1}}
+
+.hero-c .pj{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%)}
+
+/* ── Bloom ── (점 중심 = 이미지 중심. 등장 ≈400ms, 수렴 ≈340ms, 탄성·회전 없음) */
+.pj-c{width:0;height:0;--k:0}
+.pj-c .dot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;cursor:pointer;transform:translate(var(--fx,0px),var(--fy,0px));-webkit-tap-highlight-color:transparent;z-index:3}
+.pj-c .dot::after{content:'';width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,#252525 calc(70% + var(--k)*30%),#fafaf8);transform:scale(calc(1 + var(--k)*1.1));transition:transform .22s ease-out,opacity .22s ease-out}
+.pj-c .dot:hover{text-decoration:none}
+.pj-c .shadow{position:absolute;left:-40px;top:-40px;width:80px;height:80px;pointer-events:none;opacity:calc(.7 + var(--k)*.3);transform:translate(var(--sx,0px),var(--sy,0px)) scale(var(--ss,1));z-index:0;transition:opacity .15s ease}
+.pj-c.open .shadow{opacity:0}
+.pj-c.open .dot::after{opacity:0;transform:scale(.4);transition:opacity .12s ease-out,transform .2s ease-out}
+.pj-c:not(.open) .dot::after{transition:transform .22s ease-out,opacity .22s ease-out .24s}
+.pj-c .dot:focus-visible{outline:none}
+.pj-c .dot:focus-visible::after{box-shadow:0 0 0 6px var(--paper),0 0 0 7px #666}
+.pj-c.open{z-index:8}
+.pj-c .bloom{position:absolute;left:var(--bl,0px);top:var(--bt,0px);width:var(--bw,260px);transform:scale(.04);opacity:0;transform-origin:var(--ox,0px) var(--oy,0px);transition:transform .34s cubic-bezier(.4,0,.6,1),opacity .3s ease;pointer-events:none;z-index:2;will-change:transform,opacity;isolation:isolate}
+.pj-c.open .bloom{transform:scale(1);opacity:1;pointer-events:auto;transition:transform .4s cubic-bezier(.22,.7,.25,1),opacity .32s ease}
+/* 블룸 프레임: 이미지형·텍스트형 공통 (배경색 채움 + 1px 선) */
+.pj-c .bloom::before{content:'';position:absolute;left:-14px;right:-14px;top:-14px;bottom:-14px;background:var(--paper);border:1px solid var(--ink);z-index:-1}
+.pj-c .bloom-link{display:block}
+.pj-c .bloom-link:hover{text-decoration:none}
+.pj-c .pic{display:block;width:100%;aspect-ratio:var(--ar);overflow:hidden;background:#e9e8e1}
+.pj-c .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pj-c .bm{display:block;padding:10px 0 2px;text-align:left;opacity:0;transition:opacity .15s ease}
+.pj-c.open .bm{opacity:1;transition:opacity .28s ease .12s}
+.pj-c .bm .t{display:block;font-size:15px;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.pj-c .bm .m{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);margin-top:2px}
+.pj-c .bm .d{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:8px;word-break:keep-all}
+.pj-c .bm .go{display:none;margin-top:8px;font-size:12px;border-bottom:1px solid var(--ink)}
+.pj-c .bloom-link:focus-visible{outline:2px solid #666;outline-offset:4px}
+.pj-c.txt .bm{padding:0}
+.pj-c.txt .bm .t{font-size:19px}
+.hc-touch .pj-c .bm .go{display:inline-block}
+
+/* 조각 아래 안내 문구·크레딧: 중앙 정렬 두 줄 */
+.hero-c .sculpture .sculpture-hint:not(.hc-hint){display:none!important}
+.hero-c .sculpture .hc-hint{display:block}
+.hero-c .sculpture .hc-hint,.hero-c .sculpture .sculpture-credit{left:50%!important;right:auto!important;top:100%!important;transform:translateX(-50%);text-align:center;margin:0}
+.hero-c .sculpture .hc-hint{margin-top:10px}
+.hero-c .sculpture .sculpture-credit{margin-top:32px}
+
+@media(max-width:700px){
+  .hero-c{aspect-ratio:2/3}
+  .hero-c .hc-sculpt{width:50cqw;top:53%}
+  .hero-c .pj{left:calc(var(--mx)*1%);top:calc(var(--my)*1%)}
+  .hero-c .sculpture .sculpture-credit{margin-top:30px}
+  .hero-c .sculpture .hc-hint{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-c[data-phase=copy] .hc-copy{animation:none}
+  .pj-c .bloom,.pj-c .bm,.pj-c .dot::after{transition:none!important}
+}

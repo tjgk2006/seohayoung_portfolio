@@ -109,3 +109,13 @@ content.js 안의 works 및 notes 배열에 항목 추가. 예시 프로젝트�
 - Footer의 Instagram 링크도 `contact.instagram.url`을 따른다.
 - 코드: `app.js`의 `homeExperience()`, `homeContact()`, `resume()`; 스타일은 `style.css` 하단 "Experience / Contact · Résumé".
 - Notes: 현재 숨김(SHOW_NOTES=false, nav 주석). 글이 생기면 공개.
+
+## Home Hero (C안 Bloom)
+- 파일: `hero.js`(로직) · `hero.css`(스타일) · `app.js home()`(마크업). 비교 시안 `hero-compare.*` 는 운영 배포에서 제외.
+- 데이터: 작업 파일(works/*.js)의 `hero:{}` 가 있는 공개 작업만 점으로 놓입니다(대표 3~7개 권장). `cover`/`coverRatio` 가 없으면 텍스트형으로 피어납니다. 숨기려면 `hero:{show:false}`.
+- 첫 방문(세션당 1회)에만 문구 인트로(≈3초)가 나오고, 상세에서 돌아오면 생략됩니다(sessionStorage `seohayoung-intro-seen`).
+
+## Work 페이지 (`#/work`)
+- 내비게이션: Home / Work / About. Work 는 공개 작업 전체를 Grid(기본, PC 2열·MO 1열, 4:3 썸네일)·List(Home Index 와 같은 행 스타일)로 탐색하며 카테고리는 보기 전환 시에도 유지됩니다.
+- 코드: `app.js`(workPage) · `work.css`. 데이터는 Home·상세와 같은 `window.PORTFOLIO.works`(draft:true 는 제외).
+- 작업 파일 선택 필드: `cover`+`coverRatio`(없으면 Text Cover 자동), `coverPos`('50% 30%' 등 크롭 위치), `coverFit`('contain' 으로 잘림 방지), `coverText`(Text Cover 의 한 줄 설명; 없으면 summary 첫 문장).
